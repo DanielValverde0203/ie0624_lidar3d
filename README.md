@@ -46,3 +46,7 @@ Cuando aparezca `END_SCAN`, presionar `Ctrl + C`.
 ### 4. Apagado seguro de la placa
 
     adb shell "sudo poweroff"
+
+## Evidencias Visuales
+
+En el siguiente link de Google Drive se puede ver como se realizó el montaje del sensor junto con los motores. Además se ven las pruebas físicas realizadas: https://drive.google.com/drive/folders/1oEtfi6R7tQHqI-pJaLuO40qVIzm89LN0?usp=sharing
