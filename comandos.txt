@@ -1,0 +1,17 @@
+=== 1. TERMINAL DE CAPTURA (Abrir primero) ===
+stdbuf -oL adb shell "sudo systemctl stop arduino-router 2>/dev/null; sudo fuser -k /dev/ttyHS1 2>/dev/null; sudo stty -F /dev/ttyHS1 115200 raw -echo && sudo cat /dev/ttyHS1" | stdbuf -oL tee ~/ie0624_lidar3d/nube_3d.csv
+
+=== 2. COMPILAR Y FLASHEAR ===
+cd ~/ie0624_lidar3d && make clean && make flash
+
+=== 3. SOLO FLASHEAR (Repetir escaneo) ===
+cd ~/ie0624_lidar3d && make flash
+
+=== 4. VERIFICAR PUNTOS EN CSV ===
+cd ~/ie0624_lidar3d && echo "0 deg: $(grep -c '^P,0,' nube_3d.csv)" && echo "22 deg: $(grep -c '^P,22,' nube_3d.csv)" && echo "45 deg: $(grep -c '^P,45,' nube_3d.csv)" && echo "-45 deg: $(grep -c '^P,-45,' nube_3d.csv)"
+
+=== 5. GRAFICAR NUBE 3D EN PYTHON ===
+cd ~/ie0624_lidar3d && python3 plot_3d.py
+
+=== 6. APAGAR ARDUINO UNO Q DE FORMA SEGURA ===
+adb shell "sudo poweroff"
